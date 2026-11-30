@@ -1,6 +1,6 @@
 {
     "feed":  "WA software releases (signed). Do not edit by hand - use tools\\release.ps1.",
-    "updated":  "2026-11-30T20:18:45",
+    "updated":  "2026-11-30T20:37:29",
     "apps":  {
                  "wa-tools":  {
                                   "name":  "WA Tools",
@@ -37,14 +37,14 @@
                                  },
                  "wa-scribe":  {
                                    "name":  "WA Scribe",
-                                   "version":  "1.1.0",
-                                   "url":  "https://github.com/Bennel01/wa-releases/releases/download/wa-scribe-v1.1.0/WA-Scribe-Setup-1.1.0.exe",
-                                   "sha256":  "72011E66BB5D42D5A4ED11DB59C044CA055102D2091BB93C4F6611B20D0F3D59",
+                                   "version":  "1.2.0",
+                                   "url":  "https://github.com/Bennel01/wa-releases/releases/download/wa-scribe-v1.2.0/WA-Scribe-Setup-1.2.0.exe",
+                                   "sha256":  "E86700706851F52C9BEC0BC2F7915B71952DED84E98E3466184F68ED4EB329E5",
                                    "detect":  "%LOCALAPPDATA%\\Programs\\WA Scribe\\WAScribe.exe",
                                    "busy":  "WAScribe",
                                    "silent":  "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
-                                   "released":  "2026-11-30T20:18:45",
-                                   "commit":  "c179a70c0295842dd9d95ee1d23e2ec01734c339"
+                                   "released":  "2026-11-30T20:37:29",
+                                   "commit":  "b9e848d2241b6850768e4b379d3faf94793d7fac"
                                }
              }
 }
