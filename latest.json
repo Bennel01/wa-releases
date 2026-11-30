@@ -1,6 +1,6 @@
 {
     "feed":  "WA software releases (signed). Do not edit by hand - use tools\\release.ps1.",
-    "updated":  "2026-11-30T20:38:36",
+    "updated":  "2026-11-30T20:40:34",
     "apps":  {
                  "wa-tools":  {
                                   "name":  "WA Tools",
@@ -45,6 +45,17 @@
                                    "silent":  "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
                                    "released":  "2026-11-30T20:37:29",
                                    "commit":  "b9e848d2241b6850768e4b379d3faf94793d7fac"
-                               }
+                               },
+                 "wa-clinic-kit":  {
+                                       "name":  "WA Clinic Kit",
+                                       "version":  "1.0.0",
+                                       "url":  "https://github.com/Bennel01/wa-releases/releases/download/wa-clinic-kit-v1.0.0/WA-Clinic-Kit-1.0.0.exe",
+                                       "sha256":  "10B43A072855EFF05133FECFC1645A019A5344ACA036E698FCCA06C442C2DA53",
+                                       "detect":  "",
+                                       "busy":  "",
+                                       "silent":  "",
+                                       "released":  "2026-11-30T20:40:34",
+                                       "commit":  "ad607a3a03bf91e9990f7cfd641f68abcdf7a0c5"
+                                   }
              }
 }
