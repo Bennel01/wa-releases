@@ -1,26 +1,41 @@
 {
-  "wa-tools": {
-    "name": "WA Tools",
-    "repo": "C:\\Projects\\WA-Tools",
-    "github": "Bennel01/wa-tools",
-    "build": "build.ps1",
-    "versionFile": "src\\web\\app.js",
-    "versionRegex": "var VERSION = '([\\d.]+)'",
-    "installer": "dist\\WA-Tools-Setup-{v}.exe",
-    "detect": "%ProgramFiles(x86)%\\WA Tools\\WATools.exe",
-    "busy": "Noah4,PatientManagerGUI,Noah4UserLogin,NOAHConsole,WATools",
-    "silent": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
-  },
-  "wa-updater": {
-    "name": "WA Updater",
-    "repo": "C:\\Projects\\WA-Updater",
-    "github": "Bennel01/wa-updater",
-    "build": "build.ps1",
-    "versionFile": "src\\WAUpdater.cs",
-    "versionRegex": "const string VERSION = \"([\\d.]+)\"",
-    "installer": "dist\\WA-Updater-Setup-{v}.exe",
-    "detect": "%ProgramFiles(x86)%\\WA Updater\\WAUpdater.exe",
-    "busy": "",
-    "silent": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
-  }
+    "wa-tools":  {
+                     "name":  "WA Tools",
+                     "repo":  "C:\\Projects\\WA-Tools",
+                     "github":  "Bennel01/wa-tools",
+                     "build":  "build.ps1",
+                     "versionFile":  "src\\web\\app.js",
+                     "versionRegex":  "var VERSION = \u0027([\\d.]+)\u0027",
+                     "installer":  "dist\\WA-Tools-Setup-{v}.exe",
+                     "detect":  "%ProgramFiles(x86)%\\WA Tools\\WATools.exe",
+                     "busy":  "Noah4,PatientManagerGUI,Noah4UserLogin,NOAHConsole,WATools",
+                     "silent":  "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
+                 },
+    "wa-updater":  {
+                       "name":  "WA Updater",
+                       "repo":  "C:\\Projects\\WA-Updater",
+                       "github":  "Bennel01/wa-updater",
+                       "build":  "build.ps1",
+                       "versionFile":  "src\\WAUpdater.cs",
+                       "versionRegex":  "const string VERSION = \"([\\d.]+)\"",
+                       "installer":  "dist\\WA-Updater-Setup-{v}.exe",
+                       "detect":  "%ProgramFiles(x86)%\\WA Updater\\WAUpdater.exe",
+                       "busy":  "",
+                       "silent":  "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
+                   },
+    "wa-otoscopy":  {
+                        "name":  "WA Otoscopy",
+                        "repo":  "C:\\Projects\\WA-Otoscopy",
+                        "github":  "Bennel01/wa-otoscopy",
+                        "build":  "build.ps1",
+                        "versionFile":  "src\\host\\WAOtoscopy.cs",
+                        "versionRegex":  "public const string Version = \"([\\d.]+)\"",
+                        "installer":  "dist\\WA-Otoscopy-Setup-{v}.exe",
+                        "extra":  [
+                                      "dist\\WA-Otoscopy-Cliniko-Setup-{v}.exe"
+                                  ],
+                        "detect":  "%ProgramFiles(x86)%\\WA Otoscopy\\WAOtoscopy.exe",
+                        "busy":  "Noah4,PatientManagerGUI,Noah4UserLogin,NOAHConsole,WAOtoscopy",
+                        "silent":  "/quiet"
+                    }
 }

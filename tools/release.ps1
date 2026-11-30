@@ -41,11 +41,13 @@ if (-not $SkipBuild) { & powershell -NoProfile -ExecutionPolicy Bypass -File (Jo
 $inst = Join-Path $repo ($cfg.installer -replace '\{v\}', $ver)
 if (-not (Test-Path $inst)) { throw "installer not found: $inst" }
 $sha = (Get-FileHash $inst -Algorithm SHA256).Hash
+# extra files published with the release (e.g. the Otoscopy Cliniko key setup) - not installed by WA Updater
+$extras = @($cfg.extra | Where-Object { $_ } | ForEach-Object { $p = Join-Path $repo ($_ -replace '\{v\}', $ver); if (-not (Test-Path $p)) { throw "extra file not found: $p" }; $p })
 
 # 4. GitHub release (installers only)
 $relTag = "$App-v$ver"
 if ((Quiet { gh release view $relTag --repo Bennel01/wa-releases }).ok) { throw "release $relTag already exists in wa-releases" }
-& gh release create $relTag $inst --repo Bennel01/wa-releases --title "$($cfg.name) $ver" --notes "Built from $($cfg.github) $tag ($($head.Substring(0,7))). SHA-256 $sha"
+& gh release create $relTag $inst @extras --repo Bennel01/wa-releases --title "$($cfg.name) $ver" --notes "Built from $($cfg.github) $tag ($($head.Substring(0,7))). SHA-256 $sha"
 if ($LASTEXITCODE) { throw 'gh release create failed' }
 $url = "https://github.com/Bennel01/wa-releases/releases/download/$relTag/$([IO.Path]::GetFileName($inst))"
 
