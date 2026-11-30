@@ -12,6 +12,7 @@ $rel = Split-Path $PSScriptRoot -Parent
 $cfgAll = Get-Content "$rel\apps.json" -Raw | ConvertFrom-Json
 $cfg = $cfgAll.$App
 if (-not $cfg) { throw "unknown app '$App' - known: $(($cfgAll.PSObject.Properties.Name) -join ', ')" }
+function Quiet { param([scriptblock]$B) $old = $ErrorActionPreference; $ErrorActionPreference = 'Continue'; try { $o = & $B 2>$null; @{ ok = ($LASTEXITCODE -eq 0); out = $o } } finally { $ErrorActionPreference = $old } }
 function G { param([string]$Dir) $a = $args; & git -C $Dir @a; if ($LASTEXITCODE) { throw "git $($a -join ' ') failed in $Dir" } }
 
 # 1. repo state + version
@@ -30,8 +31,8 @@ if ($prev -and ([version]$prev.version -ge [version]$ver)) { throw "$($cfg.name)
 
 # 2. tag
 $tag = "v$ver"
-$tagCommit = (& git -C $repo rev-list -n 1 $tag 2>$null)
-if ($LASTEXITCODE -eq 0 -and $tagCommit) {
+$tc = Quiet { git -C $repo rev-list -n 1 $tag }; $tagCommit = $tc.out
+if ($tc.ok -and $tagCommit) {
   if ($tagCommit.Trim() -ne $head) { throw "tag $tag already exists on another commit - bump the version" }
 } else { G $repo tag $tag; G $repo push -q origin $tag }
 
@@ -43,8 +44,7 @@ $sha = (Get-FileHash $inst -Algorithm SHA256).Hash
 
 # 4. GitHub release (installers only)
 $relTag = "$App-v$ver"
-& gh release view $relTag --repo Bennel01/wa-releases *> $null
-if ($LASTEXITCODE -eq 0) { throw "release $relTag already exists in wa-releases" }
+if ((Quiet { gh release view $relTag --repo Bennel01/wa-releases }).ok) { throw "release $relTag already exists in wa-releases" }
 & gh release create $relTag $inst --repo Bennel01/wa-releases --title "$($cfg.name) $ver" --notes "Built from $($cfg.github) $tag ($($head.Substring(0,7))). SHA-256 $sha"
 if ($LASTEXITCODE) { throw 'gh release create failed' }
 $url = "https://github.com/Bennel01/wa-releases/releases/download/$relTag/$([IO.Path]::GetFileName($inst))"
