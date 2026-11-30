@@ -9,7 +9,13 @@
                      "installer":  "dist\\WA-Tools-Setup-{v}.exe",
                      "detect":  "%ProgramFiles(x86)%\\WA Tools\\WATools.exe",
                      "busy":  "Noah4,PatientManagerGUI,Noah4UserLogin,NOAHConsole,WATools",
-                     "silent":  "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
+                     "silent":  "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+                     "catalogue":  [
+                                       {
+                                           "file":  "installer",
+                                           "name":  "WA Tools"
+                                       }
+                                   ]
                  },
     "wa-updater":  {
                        "name":  "WA Updater",
@@ -21,7 +27,14 @@
                        "installer":  "dist\\WA-Updater-Setup-{v}.exe",
                        "detect":  "%ProgramFiles(x86)%\\WA Updater\\WAUpdater.exe",
                        "busy":  "",
-                       "silent":  "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
+                       "silent":  "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+                       "catalogue":  [
+                                         {
+                                             "name":  "WA Updater",
+                                             "file":  "installer",
+                                             "notes":  "Keeps every WA app on this PC up to date automatically. Install once per clinic PC (admin)."
+                                         }
+                                     ]
                    },
     "wa-otoscopy":  {
                         "name":  "WA Otoscopy",
@@ -36,7 +49,17 @@
                                   ],
                         "detect":  "%ProgramFiles(x86)%\\WA Otoscopy\\WAOtoscopy.exe",
                         "busy":  "Noah4,PatientManagerGUI,Noah4UserLogin,NOAHConsole,WAOtoscopy",
-                        "silent":  "/quiet"
+                        "silent":  "/quiet",
+                        "catalogue":  [
+                                          {
+                                              "file":  "installer",
+                                              "name":  "WA Otoscopy"
+                                          },
+                                          {
+                                              "file":  "extra0",
+                                              "name":  "WA Otoscopy - Cliniko"
+                                          }
+                                      ]
                     },
     "wa-scribe":  {
                       "name":  "WA Scribe",
@@ -49,6 +72,13 @@
                       "detect":  "%LOCALAPPDATA%\\Programs\\WA Scribe\\WAScribe.exe",
                       "busy":  "WAScribe",
                       "silent":  "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
-                      "note":  "per-user tray app: updates itself while not recording; WA Updater (SYSTEM) skips it"
+                      "note":  "per-user tray app: updates itself while not recording; WA Updater (SYSTEM) skips it",
+                      "catalogue":  [
+                                        {
+                                            "name":  "WA Scribe",
+                                            "file":  "installer",
+                                            "notes":  "Appointment recorder for the clinic PC (per-user, no admin). Pair it with LEE-PC after installing. Updates itself."
+                                        }
+                                    ]
                   }
 }

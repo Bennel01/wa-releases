@@ -6,6 +6,7 @@
 #   3. build with the app's own build.ps1 (which checks the version is the same in every file)
 #   4. upload the installer as a GitHub release in Bennel01/wa-releases (public: installers only, no source, no keys)
 #   5. update latest.json, sign it with the release key, commit and push - clinic PCs pick it up on their next check
+#   6. put the installer(s) on the WA Control Centre Clinic Software page (publish-catalogue.js)
 param([Parameter(Mandatory = $true)][string]$App, [switch]$SkipBuild)
 $ErrorActionPreference = 'Stop'
 $rel = Split-Path $PSScriptRoot -Parent
@@ -65,3 +66,6 @@ G $rel add latest.json latest.json.sig
 G $rel commit -q -m "$($cfg.name) $ver"
 G $rel push -q
 "RELEASED $($cfg.name) $ver  ($relTag, sha256 $($sha.Substring(0,16)))"
+# 6. the WA Control Centre Clinic Software page (if this fails, the release itself is done: re-run publish-catalogue.js)
+& node "$PSScriptRoot\publish-catalogue.js" $App
+if ($LASTEXITCODE) { Write-Warning "Clinic Software page not updated - run: node $PSScriptRoot\publish-catalogue.js $App" }
