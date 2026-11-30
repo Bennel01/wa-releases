@@ -1,0 +1,31 @@
+# Memory Wiki record for WA software releases / auto-update. Runs ON Hermes (token lives there). Keep conversation_id stable.
+import json, urllib.request, urllib.error
+token = open('/root/memory-wiki/.record-token').read().strip()
+payload = {
+    "conversation_id": "wa-software-releases-20261130",
+    "title": "WA software releases + automatic updates (signed GitHub feed, WA Updater)",
+    "summary": (
+        "Every WA-branded app (WA Tools, WA Scribe, WA Otoscopy + Cliniko key setup, WA Audiometer) gets one release process "
+        "and clinic PCs at Wickersley and Armthorpe update themselves from a signed public GitHub feed (Bennel01/wa-releases), "
+        "so updates work when LEE-PC is off. 30 Nov 2026: feed, release/sign tools and WA Updater 1.0.0 built; WA Tools 1.1.4 released."
+    ),
+    "details": (
+        "Decisions (Lee 30 Nov): automatic updates; updates from GitHub not LEE-PC; Wickersley/Armthorpe separate, LEE-PC shared only for WA Scribe "
+        "transcription (data kept apart per practice; short processor note + DPIA line each, Lee owns both); Clinic Software page auto-updates on release. "
+        "Design: source repos stay private; public wa-releases holds installers only + latest.json signed RSA-3072/SHA-256 (private key DPAPI on LEE-PC "
+        "%USERPROFILE%/.wa-release, public key compiled into WA Updater). WA Updater = SYSTEM tasks (2-hourly + start-up), verifies signature then per app: "
+        "skip if not installed / up to date / app or Noah open, else download, SHA-256 check, silent install; self-update via delayed detached installer. "
+        "release.ps1 refuses dirty/unpushed repos and non-newer versions, tags, builds, gh release create, signs, pushes. GOTCHA: latest.json must be "
+        "-text in .gitattributes or git CRLF conversion breaks the signature. GOTCHA: WA Tools Inno installer looped forever on its 'close Noah' MsgBox in "
+        "/SUPPRESSMSGBOXES mode - fixed (commit 3ab2567, next release). Tests: live feed verified; download+sha OK; wrong sha rejected; tampered feed rejected. "
+        "Next: install WA-Updater-Setup-1.0.0 on PCs; onboard Otoscopy/Scribe/Audiometer; Clinic Software page publish; WA Clinic Kit; per-PC enrolment; key backup. "
+        "Docs: Project-Cosmos docs/WA_Software_Releases.md."
+    ),
+    "subjects": ["milestones", "wickersley-audiology", "wa-tools", "releases"]
+}
+req = urllib.request.Request('http://127.0.0.1:9121/api/record', data=json.dumps(payload).encode(), method='POST',
+    headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token})
+try:
+    r = urllib.request.urlopen(req, timeout=20); print('OK', r.status, r.read().decode()[:300])
+except urllib.error.HTTPError as e:
+    print('HTTPERR', e.code, e.read().decode()[:300])
