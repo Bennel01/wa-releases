@@ -1,6 +1,6 @@
 {
     "feed":  "WA software releases (signed). Do not edit by hand - use tools\\release.ps1.",
-    "updated":  "2026-11-30T19:30:26",
+    "updated":  "2026-11-30T19:30:43",
     "apps":  {
                  "wa-tools":  {
                                   "name":  "WA Tools",
@@ -12,6 +12,17 @@
                                   "silent":  "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
                                   "released":  "2026-11-30T19:30:26",
                                   "commit":  "32c578579d2c65d757b982ebcb0d84c24d1125e2"
-                              }
+                              },
+                 "wa-updater":  {
+                                    "name":  "WA Updater",
+                                    "version":  "1.0.0",
+                                    "url":  "https://github.com/Bennel01/wa-releases/releases/download/wa-updater-v1.0.0/WA-Updater-Setup-1.0.0.exe",
+                                    "sha256":  "F5034E98DFFF01B621F27B7502B1E5D2CE41EC475EB88019285E48B17BDA5CFD",
+                                    "detect":  "%ProgramFiles(x86)%\\WA Updater\\WAUpdater.exe",
+                                    "busy":  "",
+                                    "silent":  "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+                                    "released":  "2026-11-30T19:30:43",
+                                    "commit":  "4724b32ff0724b4bb1839073e9b9674ee35396ff"
+                                }
              }
 }
