@@ -1,6 +1,6 @@
 {
     "feed":  "WA software releases (signed). Do not edit by hand - use tools\\release.ps1.",
-    "updated":  "2026-11-30T20:37:29",
+    "updated":  "2026-11-30T20:38:36",
     "apps":  {
                  "wa-tools":  {
                                   "name":  "WA Tools",
@@ -15,14 +15,14 @@
                               },
                  "wa-updater":  {
                                     "name":  "WA Updater",
-                                    "version":  "1.0.0",
-                                    "url":  "https://github.com/Bennel01/wa-releases/releases/download/wa-updater-v1.0.0/WA-Updater-Setup-1.0.0.exe",
-                                    "sha256":  "F5034E98DFFF01B621F27B7502B1E5D2CE41EC475EB88019285E48B17BDA5CFD",
+                                    "version":  "1.1.0",
+                                    "url":  "https://github.com/Bennel01/wa-releases/releases/download/wa-updater-v1.1.0/WA-Updater-Setup-1.1.0.exe",
+                                    "sha256":  "2CDF4110ACDAF54D3F76596AF7D3D64477EC8F890ED69697768A8858E5F416FF",
                                     "detect":  "%ProgramFiles(x86)%\\WA Updater\\WAUpdater.exe",
                                     "busy":  "",
                                     "silent":  "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
-                                    "released":  "2026-11-30T19:30:43",
-                                    "commit":  "4724b32ff0724b4bb1839073e9b9674ee35396ff"
+                                    "released":  "2026-11-30T20:38:36",
+                                    "commit":  "1c31f86d868cc0f07820151230afa18b6efcd9f6"
                                 },
                  "wa-otoscopy":  {
                                      "name":  "WA Otoscopy",
