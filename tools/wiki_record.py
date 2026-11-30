@@ -19,7 +19,8 @@ payload = {
         "-text in .gitattributes or git CRLF conversion breaks the signature. GOTCHA: WA Tools Inno installer looped forever on its 'close Noah' MsgBox in "
         "/SUPPRESSMSGBOXES mode - fixed (commit 3ab2567, next release). Tests: live feed verified; download+sha OK; wrong sha rejected; tampered feed rejected. "
         "Next: install WA-Updater-Setup-1.0.0 on PCs; onboard Otoscopy/Scribe/Audiometer; Clinic Software page publish; WA Clinic Kit; per-PC enrolment; key backup. "
-        "Docs: Project-Cosmos docs/WA_Software_Releases.md."
+        "Docs: Project-Cosmos docs/WA_Software_Releases.md. "
+        "STAGE 2 (30 Nov 20:30): released wa-otoscopy-v1.2.0 (build version check, AForge 2.2.5 compile refs in lib/ref - runtime still loads Firefly Pro AForge via AssemblyResolve; Cliniko key setup as extra release file) and wa-scribe-v1.1.0 (per-user Inno installer, /quit refused while recording, SELF-UPDATES from the signed feed only while not recording - SYSTEM WA Updater skips it; round-trip install/quit/uninstall tested). Clinic Software page auto-published by release.ps1 step 6 (publish-catalogue.js: SFTP to NAS .incoming, sha check, move into card folder, catalogue.json rolling backup + atomic write); WA Scribe + WA Updater cards created. WA Audiometer not onboarded (no installer yet). Next: Lee installs WA Updater on PCs + WA Scribe 1.1.0 on work PC; WA Clinic Kit + enrolment (needs Tailscale tagged auth key)."
     ),
     "subjects": ["milestones", "wickersley-audiology", "wa-tools", "releases"]
 }
