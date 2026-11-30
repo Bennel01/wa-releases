@@ -80,5 +80,25 @@
                                             "notes":  "Appointment recorder for the clinic PC (per-user, no admin). Pair it with LEE-PC after installing. Updates itself."
                                         }
                                     ]
-                  }
+                  },
+    "wa-clinic-kit":  {
+                          "name":  "WA Clinic Kit",
+                          "repo":  "C:\\Projects\\WA-Clinic-Kit",
+                          "github":  "Bennel01/wa-clinic-kit",
+                          "build":  "build.ps1",
+                          "versionFile":  "kit\\WA-Clinic-Kit.iss",
+                          "versionRegex":  "#define AppVer \"([\\d.]+)\"",
+                          "installer":  "dist\\WA-Clinic-Kit-{v}.exe",
+                          "detect":  "",
+                          "busy":  "",
+                          "silent":  "",
+                          "note":  "set-up tool, run by hand on a new clinic PC; never installed by WA Updater",
+                          "catalogue":  [
+                                            {
+                                                "name":  "WA Clinic Kit",
+                                                "file":  "installer",
+                                                "notes":  "Sets up a new clinic PC in one go (WA Updater, Tailscale, WA Tools, WA Otoscopy, WA Scribe + enrolment). Needs the Tailscale key and enrolment code from the vault."
+                                            }
+                                        ]
+                      }
 }
