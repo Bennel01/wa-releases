@@ -1,6 +1,6 @@
 {
     "feed":  "WA software releases (signed). Do not edit by hand - use tools\\release.ps1.",
-    "updated":  "2026-11-30T19:30:43",
+    "updated":  "2026-11-30T20:16:26",
     "apps":  {
                  "wa-tools":  {
                                   "name":  "WA Tools",
@@ -23,6 +23,17 @@
                                     "silent":  "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
                                     "released":  "2026-11-30T19:30:43",
                                     "commit":  "4724b32ff0724b4bb1839073e9b9674ee35396ff"
-                                }
+                                },
+                 "wa-otoscopy":  {
+                                     "name":  "WA Otoscopy",
+                                     "version":  "1.2.0",
+                                     "url":  "https://github.com/Bennel01/wa-releases/releases/download/wa-otoscopy-v1.2.0/WA-Otoscopy-Setup-1.2.0.exe",
+                                     "sha256":  "1209442290ADEB039D75DCC1DCCAC3677C1B6EF5B4E02F90093246C65BF55C39",
+                                     "detect":  "%ProgramFiles(x86)%\\WA Otoscopy\\WAOtoscopy.exe",
+                                     "busy":  "Noah4,PatientManagerGUI,Noah4UserLogin,NOAHConsole,WAOtoscopy",
+                                     "silent":  "/quiet",
+                                     "released":  "2026-11-30T20:16:26",
+                                     "commit":  "03a591c4b5d48a8d2eb479df04073cc108930756"
+                                 }
              }
 }
