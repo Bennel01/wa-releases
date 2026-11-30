@@ -37,5 +37,18 @@
                         "detect":  "%ProgramFiles(x86)%\\WA Otoscopy\\WAOtoscopy.exe",
                         "busy":  "Noah4,PatientManagerGUI,Noah4UserLogin,NOAHConsole,WAOtoscopy",
                         "silent":  "/quiet"
-                    }
+                    },
+    "wa-scribe":  {
+                      "name":  "WA Scribe",
+                      "repo":  "C:\\Projects\\WA-Scribe",
+                      "github":  "Bennel01/wa-scribe",
+                      "build":  "recorder\\build.ps1",
+                      "versionFile":  "recorder\\WAScribe.cs",
+                      "versionRegex":  "public const string VERSION = \"([\\d.]+)\"",
+                      "installer":  "recorder\\dist\\WA-Scribe-Setup-{v}.exe",
+                      "detect":  "%LOCALAPPDATA%\\Programs\\WA Scribe\\WAScribe.exe",
+                      "busy":  "WAScribe",
+                      "silent":  "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+                      "note":  "per-user tray app: updates itself while not recording; WA Updater (SYSTEM) skips it"
+                  }
 }
