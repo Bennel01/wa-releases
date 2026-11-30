@@ -1,0 +1,65 @@
+# Releases one WA app to every clinic PC (run on LEE-PC only - the signing key lives here).
+#   powershell -File C:\Projects\wa-releases\tools\release.ps1 -App wa-tools
+# Steps (stops at the first problem, nothing half-published):
+#   1. the app's repo must be clean and pushed; its version must be newer than the one already released
+#   2. tag vX.Y.Z on that commit (or use the existing tag if it is the same commit) and push it
+#   3. build with the app's own build.ps1 (which checks the version is the same in every file)
+#   4. upload the installer as a GitHub release in Bennel01/wa-releases (public: installers only, no source, no keys)
+#   5. update latest.json, sign it with the release key, commit and push - clinic PCs pick it up on their next check
+param([Parameter(Mandatory = $true)][string]$App, [switch]$SkipBuild)
+$ErrorActionPreference = 'Stop'
+$rel = Split-Path $PSScriptRoot -Parent
+$cfgAll = Get-Content "$rel\apps.json" -Raw | ConvertFrom-Json
+$cfg = $cfgAll.$App
+if (-not $cfg) { throw "unknown app '$App' - known: $(($cfgAll.PSObject.Properties.Name) -join ', ')" }
+function G { param([string]$Dir) $a = $args; & git -C $Dir @a; if ($LASTEXITCODE) { throw "git $($a -join ' ') failed in $Dir" } }
+
+# 1. repo state + version
+$repo = $cfg.repo
+G $repo fetch -q
+if (G $repo status --porcelain) { throw "$repo has uncommitted changes - commit them first" }
+$head = (G $repo rev-parse HEAD).Trim()
+if ($head -ne (G $repo rev-parse origin/main).Trim()) { throw "$repo main is not pushed (local and GitHub differ)" }
+$ver = [regex]::Match((Get-Content (Join-Path $repo $cfg.versionFile) -Raw), $cfg.versionRegex).Groups[1].Value
+if (-not $ver) { throw "version not found in $($cfg.versionFile)" }
+G $rel pull -q
+$latestPath = "$rel\latest.json"
+$latest = if (Test-Path $latestPath) { Get-Content $latestPath -Raw | ConvertFrom-Json } else { [pscustomobject]@{ apps = [pscustomobject]@{} } }
+$prev = $latest.apps.$App
+if ($prev -and ([version]$prev.version -ge [version]$ver)) { throw "$($cfg.name) $ver is not newer than the released $($prev.version) - bump the version first" }
+
+# 2. tag
+$tag = "v$ver"
+$tagCommit = (& git -C $repo rev-list -n 1 $tag 2>$null)
+if ($LASTEXITCODE -eq 0 -and $tagCommit) {
+  if ($tagCommit.Trim() -ne $head) { throw "tag $tag already exists on another commit - bump the version" }
+} else { G $repo tag $tag; G $repo push -q origin $tag }
+
+# 3. build
+if (-not $SkipBuild) { & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repo $cfg.build); if ($LASTEXITCODE) { throw 'build failed' } }
+$inst = Join-Path $repo ($cfg.installer -replace '\{v\}', $ver)
+if (-not (Test-Path $inst)) { throw "installer not found: $inst" }
+$sha = (Get-FileHash $inst -Algorithm SHA256).Hash
+
+# 4. GitHub release (installers only)
+$relTag = "$App-v$ver"
+& gh release view $relTag --repo Bennel01/wa-releases *> $null
+if ($LASTEXITCODE -eq 0) { throw "release $relTag already exists in wa-releases" }
+& gh release create $relTag $inst --repo Bennel01/wa-releases --title "$($cfg.name) $ver" --notes "Built from $($cfg.github) $tag ($($head.Substring(0,7))). SHA-256 $sha"
+if ($LASTEXITCODE) { throw 'gh release create failed' }
+$url = "https://github.com/Bennel01/wa-releases/releases/download/$relTag/$([IO.Path]::GetFileName($inst))"
+
+# 5. latest.json + signature
+$entry = [ordered]@{ name = $cfg.name; version = $ver; url = $url; sha256 = $sha; detect = $cfg.detect; busy = $cfg.busy; silent = $cfg.silent; released = (Get-Date).ToString('s'); commit = $head }
+$apps = [ordered]@{}
+foreach ($p in $latest.apps.PSObject.Properties) { $apps[$p.Name] = $p.Value }
+$apps[$App] = $entry
+$out = [ordered]@{ feed = 'WA software releases (signed). Do not edit by hand - use tools\release.ps1.'; updated = (Get-Date).ToString('s'); apps = $apps }
+$json = ($out | ConvertTo-Json -Depth 6)
+[IO.File]::WriteAllText($latestPath, $json, (New-Object Text.UTF8Encoding $false))
+& powershell -NoProfile -ExecutionPolicy Bypass -File "$PSScriptRoot\sign.ps1" -File $latestPath
+if ($LASTEXITCODE) { throw 'signing failed' }
+G $rel add latest.json latest.json.sig
+G $rel commit -q -m "$($cfg.name) $ver"
+G $rel push -q
+"RELEASED $($cfg.name) $ver  ($relTag, sha256 $($sha.Substring(0,16)))"
